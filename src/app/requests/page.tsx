@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
+const API_URL = "https://slotswapper-backend.onrender.com";
+
 type SwapRequest = {
   id: string;
   fromUserId: string;
@@ -24,18 +26,18 @@ export default function RequestsPage() {
   useEffect(() => {
     if (!userId) return;
     // Incoming requests (where you are the recipient)
-    fetch(`http://localhost:5000/swap-requests/incoming/${userId}`)
+    fetch(`${API_URL}/swap-requests/incoming/${userId}`)
       .then(res => res.json())
       .then(setIncoming);
     // Outgoing requests (where you are the sender)
-    fetch(`http://localhost:5000/swap-requests/outgoing/${userId}`)
+    fetch(`${API_URL}/swap-requests/outgoing/${userId}`)
       .then(res => res.json())
       .then(setOutgoing);
   }, [userId]);
 
   // Accept/reject request
   const handleRespond = async (id: string, status: string) => {
-    await fetch(`http://localhost:5000/swap-requests/${id}`, {
+    await fetch(`${API_URL}/swap-requests/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),

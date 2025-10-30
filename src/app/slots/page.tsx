@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 
+const API_URL = "https://slotswapper-backend.onrender.com";
+
 type Slot = {
   id: string;
   userId: string;
@@ -27,11 +29,11 @@ export default function MarketplacePage() {
   useEffect(() => {
     if (!userId) return;
     // Get swappable slots from others
-    fetch(`http://localhost:5000/swappable-slots/${userId}`)
+    fetch(`${API_URL}/swappable-slots/${userId}`)
       .then(res => res.json())
       .then(data => setSwappableSlots(data));
     // Get my own swappable slots
-    fetch(`http://localhost:5000/users/${userId}/slots`)
+    fetch(`${API_URL}/users/${userId}/slots`)
       .then(res => res.json())
       .then(data =>
         setMySwappableSlots(data.filter((slot: Slot) => slot.swappable))
@@ -46,7 +48,7 @@ export default function MarketplacePage() {
   // Send actual swap request
   const handleSubmit = async () => {
     if (!selectedSlotId || !userId || !targetSlot) return;
-    await fetch('http://localhost:5000/swap-requests', {
+    await fetch(`${API_URL}/swap-requests`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

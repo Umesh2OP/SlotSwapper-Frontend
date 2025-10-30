@@ -7,6 +7,8 @@ import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogTrigger, DialogContent } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 
+const API_URL = "https://slotswapper-backend.onrender.com";
+
 type Slot = {
   id: string;
   title: string;
@@ -29,7 +31,7 @@ export default function DashboardPage() {
   // Fetch slots on mount and when userId changes
   useEffect(() => {
     if (userId) {
-      fetch(`http://localhost:5000/users/${userId}/slots`)
+      fetch(`${API_URL}/users/${userId}/slots`)
         .then((res) => res.json())
         .then((data) => setSlots(data));
     }
@@ -38,7 +40,7 @@ export default function DashboardPage() {
   // Add new slot (POST)
   const handleAddSlot = async () => {
     if (!userId) return;
-    const res = await fetch('http://localhost:5000/slots', {
+    const res = await fetch(`${API_URL}/slots`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -60,7 +62,7 @@ export default function DashboardPage() {
   const toggleSwappable = async (id: string) => {
     const slot = slots.find((s) => s.id === id);
     if (!slot) return;
-    await fetch(`http://localhost:5000/slots/${id}`, {
+    await fetch(`${API_URL}/slots/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ swappable: !slot.swappable }),
@@ -74,7 +76,7 @@ export default function DashboardPage() {
 
   // Delete slot (DELETE)
   const handleDelete = async (id: string) => {
-    await fetch(`http://localhost:5000/slots/${id}`, {
+    await fetch(`${API_URL}/slots/${id}`, {
       method: 'DELETE',
     });
     setSlots(slots.filter((slot) => slot.id !== id));
@@ -91,7 +93,7 @@ export default function DashboardPage() {
   // Save edit changes (PATCH)
   const handleUpdateSlot = async () => {
     if (editingSlot) {
-      await fetch(`http://localhost:5000/slots/${editingSlot.id}`, {
+      await fetch(`${API_URL}/slots/${editingSlot.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
